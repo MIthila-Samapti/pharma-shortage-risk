@@ -38,6 +38,7 @@ Honest caveats, worth repeating wherever this output is shown:
 
 import gzip
 import os
+import re
 
 import pandas as pd
 
@@ -45,9 +46,20 @@ from data_prep import load_shortages, normalize_firm_name
 
 NDC_PATH = "data/raw/fda_ndc_directory_latest.csv.gz"
 
-# excludes bulk/unfinished listings, animal drugs, and a few marketing
-# categories that aren't finished retail drug products
-KEEP_PRODUCT_TYPES = {"HUMAN PRESCRIPTION DRUG", "HUMAN OTC DRUG"}
+# Prescription drugs only. OTC listings were ~77% of the flagged list and
+# almost all noise: sunscreen/sanitizer blends each get a unique generic
+# name, so they look "single-source" without being fragile in any sense a
+# pharmacy buyer cares about. The FDA shortage list is prescription drugs.
+KEEP_PRODUCT_TYPES = {"HUMAN PRESCRIPTION DRUG"}
+
+# FDA-approved/licensed only - drops unapproved, homeopathic, medical gas
+# and EUA listings, which aren't substitutable products in the normal sense.
+KEEP_MARKETING_CATEGORIES = {"NDA", "ANDA", "BLA", "NDA AUTHORIZED GENERIC"}
+
+# a drug with at least one ANDA listing is sold as a generic; one with only
+# NDA/BLA listings is brand-only, where a single maker is usually just
+# patent/exclusivity, not a fragile supply chain
+GENERIC_CATEGORIES = {"ANDA", "NDA AUTHORIZED GENERIC"}
 
 
 def load_ndc_directory(path=NDC_PATH):
@@ -71,6 +83,11 @@ def filter_active_finished_drugs(df, as_of=None):
     keep = (
         (df["finished"].astype(str).str.lower() == "true")
         & (df["product_type"].isin(KEEP_PRODUCT_TYPES))
+        & (
+            df["marketing_category"].isin(KEEP_MARKETING_CATEGORIES)
+            if "marketing_category" in df.columns
+            else True
+        )
         & (df["generic_name"].notna())
         & (df["generic_name"].astype(str).str.strip() != "")
         # no end date, or an end date that hasn't happened yet
@@ -79,12 +96,47 @@ def filter_active_finished_drugs(df, as_of=None):
     return df.loc[keep].copy()
 
 
+def clean_generic_name(series):
+    """Lowercase, trim, and drop stray brackets/punctuation FDA sometimes
+    leaves on generic names (e.g. "(chloroprocaine hci")."""
+    s = series.astype(str).str.strip().str.lower()
+    s = s.str.replace(r"\s+", " ", regex=True)
+    # unbalanced brackets: remove all brackets from that name
+    unbalanced = s.str.count(r"\(") != s.str.count(r"\)")
+    s = s.where(~unbalanced, s.str.replace(r"[()]", "", regex=True))
+    return s.str.strip(" ,;.-").str.strip()
+
+
+_STRENGTH = re.compile(r"\s+[\d.]+\s*\S*$")
+
+
+def ingredient_key(active_ingredients):
+    """'SODIUM CHLORIDE 9 mg/mL; POTASSIUM CHLORIDE 2 mg/mL' ->
+    'potassium chloride and sodium chloride'. Strength is dropped so
+    '0.9% sodium chloride' and 'sodium chloride' land in one group -
+    FDA's free-text generic_name varies by labeler, the structured
+    ingredient list doesn't. Empty string if there's nothing to parse."""
+    if not isinstance(active_ingredients, str) or not active_ingredients.strip():
+        return ""
+    names = set()
+    for part in active_ingredients.split(";"):
+        name = _STRENGTH.sub("", part.strip()).strip().lower()
+        if name:
+            names.add(name)
+    return " and ".join(sorted(names))
+
+
 def build_concentration_table(ndc_df, shortages_df=None):
     """One row per (generic_name, dosage_form), with the number of
     distinct normalized labelers and whether it's currently
     shortage-listed."""
     df = ndc_df.copy()
-    df["generic_name"] = df["generic_name"].astype(str).str.strip().str.lower()
+    df["generic_name"] = clean_generic_name(df["generic_name"])
+    # group on the structured active-ingredient list when present, falling
+    # back to the cleaned free-text generic name when it isn't
+    if "active_ingredients" in df.columns:
+        key = df["active_ingredients"].map(ingredient_key)
+        df["generic_name"] = key.where(key != "", df["generic_name"])
     df["dosage_form"] = df["dosage_form"].astype(str).str.strip().str.lower()
     df["labeler_norm"] = df["labeler_name"].map(normalize_firm_name)
     df = df[df["labeler_norm"] != ""]
@@ -96,16 +148,38 @@ def build_concentration_table(ndc_df, shortages_df=None):
             labelers=("labeler_norm", lambda s: "; ".join(sorted(set(s)))),
             route=("route", "first"),
             product_type=("product_type", "first"),
+            **(
+                {"market": ("marketing_category", lambda s: "generic" if set(s) & GENERIC_CATEGORIES else "brand-only")}
+                if "marketing_category" in df.columns
+                else {}
+            ),
         )
         .reset_index()
     )
 
     if shortages_df is not None:
-        shortage_names = set(
-            shortages_df.loc[shortages_df["status"] == "Current", "generic_name"]
-            .astype(str).str.strip().str.lower()
-        )
-        grouped["currently_shortage_listed"] = grouped["generic_name"].isin(shortage_names)
+        # Match three ways - the shortage list's generic_name is a product
+        # description ("Clindamycin Phosphate Injection") that never equals
+        # an NDC generic name, so name matching alone silently matched
+        # nothing. Product NDC and FDA substance name are exact.
+        listed = shortages_df[shortages_df["status"].astype(str) != "Resolved"]
+        shortage_names = set(listed["generic_name"].astype(str).str.strip().str.lower())
+        if "substance_name" in listed.columns:
+            for sub in listed["substance_name"].dropna().astype(str):
+                names = sorted({n.strip().lower() for n in re.split(r"[;,]", sub) if n.strip()})
+                if names:
+                    shortage_names.add(" and ".join(names))
+        hit = grouped["generic_name"].isin(shortage_names)
+        if "product_ndc" in listed.columns and "product_ndc" in df.columns:
+            ndcs = set(listed["product_ndc"].dropna().astype(str).str.strip())
+            listed_keys = set(
+                map(tuple, df.loc[df["product_ndc"].astype(str).isin(ndcs), ["generic_name", "dosage_form"]].values)
+            )
+            hit = hit | pd.Series(
+                [k in listed_keys for k in zip(grouped["generic_name"], grouped["dosage_form"])],
+                index=grouped.index,
+            )
+        grouped["currently_shortage_listed"] = hit
     else:
         grouped["currently_shortage_listed"] = False
 
@@ -128,7 +202,12 @@ def at_risk_table(concentration_df):
         (concentration_df["risk_tier"].isin(["single-source", "dual-source"]))
         & (~concentration_df["currently_shortage_listed"])
     ].copy()
-    at_risk = at_risk.sort_values(["labeler_count", "generic_name"])
+    # generics first: a generic with 1-2 makers is the real fragility signal
+    keys = ["labeler_count", "generic_name"]
+    if "market" in at_risk.columns:
+        at_risk["_brand"] = (at_risk["market"] == "brand-only").astype(int)
+        keys = ["_brand"] + keys
+    at_risk = at_risk.sort_values(keys).drop(columns=["_brand"], errors="ignore")
     return at_risk
 
 

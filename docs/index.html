@@ -247,6 +247,10 @@
   .footer .links a{ color:var(--muted); }
 
   @media (max-width:600px){
+    .nav-links{ gap:14px; font-size:12.5px; }
+    .nav-links a:not(.gh){ display:none; }
+    .nav-links a.nav-keep{ display:inline; }
+    .drug-count{ display:none; }
     .entry-head, .gauge-block, .why-block, .entry-foot{ padding-inline:20px; }
     .duration-note{ margin-inline:20px; }
     .gauge-toprow{ flex-direction:column; align-items:flex-start; gap:4px; }
@@ -262,7 +266,7 @@
         <div class="brand-name">RxContinuity</div>
       </div>
       <div class="nav-links">
-        <a href="risk-map.html">Concentration risk map</a>
+        <a class="nav-keep" href="risk-map.html">Concentration risk map</a>
         <a href="#methodology">Methodology</a>
         <a href="#about">About</a>
         <a class="gh" href="https://github.com/MIthila-Samapti/pharma-shortage-risk" target="_blank" rel="noopener">GitHub ↗</a>
