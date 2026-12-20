@@ -118,3 +118,46 @@ def test_dual_source_not_shortage_listed_is_flagged(ndc_df, shortages_df):
     table = build_concentration_table(active, shortages_df)
     flagged = at_risk_table(table)
     assert "lisinopril" in set(flagged["generic_name"])
+
+
+def test_ingredient_key_drops_strength_and_sorts():
+    from concentration_map import ingredient_key
+    assert ingredient_key("SODIUM CHLORIDE 9 mg/mL") == "sodium chloride"
+    assert ingredient_key("SODIUM CHLORIDE .9 g/100mL; POTASSIUM CHLORIDE 2 mg/mL") == "potassium chloride and sodium chloride"
+    assert ingredient_key("") == ""
+
+
+def test_clean_generic_name_fixes_unbalanced_brackets():
+    from concentration_map import clean_generic_name
+    out = clean_generic_name(pd.Series(["(Chloroprocaine HCI", "bupropion hcl er (xl)"])).tolist()
+    assert out == ["chloroprocaine hci", "bupropion hcl er (xl)"]
+
+
+def test_shortage_listed_matches_by_product_ndc_and_substance():
+    rows = [
+        _row("0009-01", "clindamycin phosphate", "Maker A", dosage_form="injection"),
+        _row("0010-01", "raloxifene hydrochloride", "Maker B"),
+        _row("0011-01", "unlisted drug", "Maker C"),
+    ]
+    df = pd.DataFrame(rows)
+    shortages = pd.DataFrame([
+        # product description name never equals the NDC generic name
+        {"generic_name": "Clindamycin Phosphate Injection", "status": "Current",
+         "product_ndc": "0009-01", "substance_name": "CLINDAMYCIN PHOSPHATE"},
+        {"generic_name": "Raloxifene Hydrochloride Tablet", "status": "To Be Discontinued",
+         "product_ndc": "9999-99", "substance_name": "RALOXIFENE HYDROCHLORIDE"},
+    ])
+    table = build_concentration_table(df, shortages).set_index("generic_name")
+    assert table.loc["clindamycin phosphate", "currently_shortage_listed"]
+    assert table.loc["raloxifene hydrochloride", "currently_shortage_listed"]
+    assert not table.loc["unlisted drug", "currently_shortage_listed"]
+
+
+def test_market_flags_generic_vs_brand():
+    rows = [_row("0012-01", "genericdrug", "Maker A")]
+    brand = _row("0013-01", "branddrug", "Maker B")
+    brand["marketing_category"] = "NDA"
+    df = pd.DataFrame(rows + [brand])
+    table = build_concentration_table(df).set_index("generic_name")
+    assert table.loc["genericdrug", "market"] == "generic"
+    assert table.loc["branddrug", "market"] == "brand-only"
