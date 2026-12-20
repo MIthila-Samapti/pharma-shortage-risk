@@ -55,6 +55,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/raw docs/data/drugs.js docs/data/concentration.js
+          # add whole folders so a missing file (e.g. concentration.js on a
+          # day the NDC pull fails) never blocks saving the shortage data
+          git add data/raw docs/data
           git diff --cached --quiet || git commit -m "Daily FDA check ($(date -u +%Y-%m-%d))"
           git push

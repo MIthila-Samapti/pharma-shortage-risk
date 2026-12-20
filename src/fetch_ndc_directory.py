@@ -166,6 +166,43 @@ def fetch_all_records(search="finished:true", page_size=PAGE_SIZE, max_pages=Non
     return records
 
 
+DOWNLOAD_INDEX_URL = "https://api.fda.gov/download.json"
+
+
+def _download(url, timeout=300):
+    last_error = None
+    for attempt in range(RETRIES):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "rxcontinuity-concentration-map"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except (urllib.error.URLError, TimeoutError) as e:
+            last_error = e
+        time.sleep(5 * (attempt + 1))
+    raise RuntimeError(f"download failed after {RETRIES} tries: {url}: {last_error}")
+
+
+def fetch_bulk_records():
+    """Pulls the whole NDC directory from openFDA's bulk download files
+    (https://open.fda.gov/apis/downloads/) - a handful of zip files
+    instead of 100+ paged API calls, so one bad API page (openFDA has
+    been returning HTTP 500 mid-pagination) can't sink the whole pull.
+    Keeps only finished products, matching the API query below."""
+    import zipfile
+
+    index = json.loads(_download(DOWNLOAD_INDEX_URL, timeout=60))
+    partitions = index["results"]["drug"]["ndc"]["partitions"]
+    records = []
+    for part in partitions:
+        blob = _download(part["file"])
+        with zipfile.ZipFile(io.BytesIO(blob)) as zf:
+            for name in zf.namelist():
+                if name.endswith(".json"):
+                    with zf.open(name) as f:
+                        records.extend(json.load(f).get("results") or [])
+    return [r for r in records if str(r.get("finished", "")).lower() == "true"]
+
+
 def rows_to_csv_gz(rows, path):
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator="\n")
@@ -189,7 +226,12 @@ def check_rows(rows):
 def main():
     today = datetime.now(timezone.utc).date().isoformat()
     started = time.time()
-    records = fetch_all_records()
+    try:
+        records = fetch_bulk_records()
+        print(f"bulk download: {len(records)} finished NDC records")
+    except Exception as e:
+        print(f"bulk download failed ({e}) - falling back to API paging")
+        records = fetch_all_records()
     rows = [record_to_row(r) for r in records]
     check_rows(rows)
 
