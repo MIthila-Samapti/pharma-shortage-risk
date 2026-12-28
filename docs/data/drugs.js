@@ -7,7 +7,7 @@ window.RX_DRUGS = [
   "dosage_form": "Injection",
   "therapeutic_category": "Cardiovascular",
   "suppliers_in_shortage_list": 1,
-  "risk_score": 96,
+  "risk_score": 97,
   "reasons": [
    "1 maker listed for this drug (no other maker on FDA's list)",
    "Injection dosage form (16% of these listings are discontinuation notices)",
@@ -52,7 +52,7 @@ window.RX_DRUGS = [
   "dosage_form": "Tablet",
   "therapeutic_category": "Psychiatry",
   "suppliers_in_shortage_list": 1,
-  "risk_score": 82,
+  "risk_score": 80,
   "reasons": [
    "1 maker listed for this drug (no other maker on FDA's list)",
    "Tablet dosage form (53% of these listings are discontinuation notices)",
@@ -61,28 +61,13 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since April 2026 (under a year)."
  },
  {
-  "generic_name": "Alglucosidase Alfa Injection",
-  "brand_name": "LUMIZYME",
-  "route": "INTRAVENOUS",
-  "dosage_form": "Injection",
-  "therapeutic_category": "Endocrinology/Metabolism",
-  "suppliers_in_shortage_list": 1,
-  "risk_score": 76,
-  "reasons": [
-   "1 maker listed for this drug (no other maker on FDA's list)",
-   "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Endocrinology/Metabolism category (16% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since December 2026 (under a year)."
- },
- {
   "generic_name": "Echothiophate Iodide Ophthalmic Solution",
   "brand_name": "PHOSPHOLINE IODIDE",
   "route": "OPHTHALMIC",
   "dosage_form": "Ophthalmic Solution",
   "therapeutic_category": "Ophthalmology",
   "suppliers_in_shortage_list": 1,
-  "risk_score": 76,
+  "risk_score": 77,
   "reasons": [
    "1 maker listed for this drug (no other maker on FDA's list)",
    "Ophthalmic Solution dosage form",
@@ -91,13 +76,28 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since September 2019 (about 7 years)."
  },
  {
+  "generic_name": "Alglucosidase Alfa Injection",
+  "brand_name": "LUMIZYME",
+  "route": "INTRAVENOUS",
+  "dosage_form": "Injection",
+  "therapeutic_category": "Endocrinology/Metabolism",
+  "suppliers_in_shortage_list": 1,
+  "risk_score": 65,
+  "reasons": [
+   "1 maker listed for this drug (no other maker on FDA's list)",
+   "Injection dosage form (16% of these listings are discontinuation notices)",
+   "Endocrinology/Metabolism category (16% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since December 2026 (under a year)."
+ },
+ {
   "generic_name": "Olipudase alfa-rpcp Injection",
   "brand_name": "XENPOZYME",
   "route": "INTRAVENOUS",
   "dosage_form": "Injection",
   "therapeutic_category": "Endocrinology/Metabolism",
   "suppliers_in_shortage_list": 1,
-  "risk_score": 76,
+  "risk_score": 65,
   "reasons": [
    "1 maker listed for this drug (no other maker on FDA's list)",
    "Injection dosage form (16% of these listings are discontinuation notices)",
@@ -112,7 +112,7 @@ window.RX_DRUGS = [
   "dosage_form": "Injection",
   "therapeutic_category": "Anti-Infective",
   "suppliers_in_shortage_list": 2,
-  "risk_score": 58,
+  "risk_score": 59,
   "reasons": [
    "2 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
@@ -121,28 +121,13 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since April 2023 (about 4 years)."
  },
  {
-  "generic_name": "Rifampin Injection",
-  "brand_name": null,
-  "route": "Unknown",
-  "dosage_form": "Injection",
-  "therapeutic_category": "Anti-Infective",
-  "suppliers_in_shortage_list": 3,
-  "risk_score": 56,
-  "reasons": [
-   "3 makers listed for this drug",
-   "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Anti-Infective category (62% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since February 2021 (about 6 years)."
- },
- {
   "generic_name": "Flurazepam Hydrochloride Capsule",
   "brand_name": "FLURAZEPAM HYDROCHLORIDE",
   "route": "ORAL",
   "dosage_form": "Capsule",
   "therapeutic_category": "Oncology",
   "suppliers_in_shortage_list": 2,
-  "risk_score": 46,
+  "risk_score": 53,
   "reasons": [
    "2 makers listed for this drug",
    "Capsule dosage form (23% of these listings are discontinuation notices)",
@@ -151,19 +136,19 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since August 2022 (about 4 years)."
  },
  {
-  "generic_name": "Triamcinolone Hexacetonide Injection",
-  "brand_name": "HEXATRIONE 2%",
-  "route": "INTRA-ARTICULAR",
+  "generic_name": "Rifampin Injection",
+  "brand_name": null,
+  "route": "Unknown",
   "dosage_form": "Injection",
-  "therapeutic_category": "Rheumatology",
-  "suppliers_in_shortage_list": 1,
-  "risk_score": 40,
+  "therapeutic_category": "Anti-Infective",
+  "suppliers_in_shortage_list": 3,
+  "risk_score": 53,
   "reasons": [
-   "1 maker listed for this drug (no other maker on FDA's list)",
+   "3 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Rheumatology category (22% of these listings are discontinuation notices)"
+   "Anti-Infective category (62% of these listings are discontinuation notices)"
   ],
-  "duration_context": "On FDA's shortage list since May 2021 (about 6 years)."
+  "duration_context": "On FDA's shortage list since February 2021 (about 6 years)."
  },
  {
   "generic_name": "Rifampin Capsule",
@@ -172,7 +157,7 @@ window.RX_DRUGS = [
   "dosage_form": "Capsule",
   "therapeutic_category": "Anti-Infective",
   "suppliers_in_shortage_list": 2,
-  "risk_score": 36,
+  "risk_score": 35,
   "reasons": [
    "2 makers listed for this drug",
    "Capsule dosage form (23% of these listings are discontinuation notices)",
@@ -181,64 +166,34 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since December 2021 (about 5 years)."
  },
  {
+  "generic_name": "Triamcinolone Hexacetonide Injection",
+  "brand_name": "HEXATRIONE 2%",
+  "route": "INTRA-ARTICULAR",
+  "dosage_form": "Injection",
+  "therapeutic_category": "Rheumatology",
+  "suppliers_in_shortage_list": 1,
+  "risk_score": 35,
+  "reasons": [
+   "1 maker listed for this drug (no other maker on FDA's list)",
+   "Injection dosage form (16% of these listings are discontinuation notices)",
+   "Rheumatology category (31% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since May 2021 (about 6 years)."
+ },
+ {
   "generic_name": "Quinapril/Hydrochlorothiazide Tablet",
   "brand_name": "QUINAPRIL AND HYDROCHLOROTHIAZIDE",
   "route": "ORAL",
   "dosage_form": "Tablet",
   "therapeutic_category": "Cardiovascular",
   "suppliers_in_shortage_list": 2,
-  "risk_score": 33,
+  "risk_score": 30,
   "reasons": [
    "2 makers listed for this drug",
    "Tablet dosage form (53% of these listings are discontinuation notices)",
    "Cardiovascular category (51% of these listings are discontinuation notices)"
   ],
   "duration_context": "On FDA's shortage list since January 2023 (about 4 years)."
- },
- {
-  "generic_name": "Atropine Sulfate Injection",
-  "brand_name": null,
-  "route": "Unknown",
-  "dosage_form": "Injection",
-  "therapeutic_category": "Anesthesia",
-  "suppliers_in_shortage_list": 9,
-  "risk_score": 31,
-  "reasons": [
-   "9 makers listed for this drug (many suppliers)",
-   "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Anesthesia category (4% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since January 2012 (about 15 years)."
- },
- {
-  "generic_name": "Bupivacaine Hydrochloride Injection",
-  "brand_name": null,
-  "route": "Unknown",
-  "dosage_form": "Injection",
-  "therapeutic_category": "Anesthesia",
-  "suppliers_in_shortage_list": 9,
-  "risk_score": 31,
-  "reasons": [
-   "9 makers listed for this drug (many suppliers)",
-   "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Anesthesia category (4% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since February 2018 (about 9 years)."
- },
- {
-  "generic_name": "Furosemide Injection",
-  "brand_name": null,
-  "route": "Unknown",
-  "dosage_form": "Injection",
-  "therapeutic_category": "Cardiovascular",
-  "suppliers_in_shortage_list": 8,
-  "risk_score": 31,
-  "reasons": [
-   "8 makers listed for this drug",
-   "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Cardiovascular category (51% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since April 2020 (about 7 years)."
  },
  {
   "generic_name": "Dexmedetomidine Hydrochloride Injection",
@@ -256,19 +211,79 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since April 2020 (about 7 years)."
  },
  {
-  "generic_name": "Liraglutide Injection",
+  "generic_name": "Sufentanil Citrate Injection",
   "brand_name": null,
   "route": "Unknown",
   "dosage_form": "Injection",
-  "therapeutic_category": "Endocrinology/Metabolism",
-  "suppliers_in_shortage_list": 6,
+  "therapeutic_category": "Analgesia/Addiction",
+  "suppliers_in_shortage_list": 2,
   "risk_score": 29,
   "reasons": [
-   "6 makers listed for this drug",
+   "2 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Endocrinology/Metabolism category (16% of these listings are discontinuation notices)"
+   "Analgesia/Addiction category (15% of these listings are discontinuation notices)"
   ],
-  "duration_context": "On FDA's shortage list since July 2023 (about 3 years)."
+  "duration_context": "On FDA's shortage list since May 2022 (about 5 years)."
+ },
+ {
+  "generic_name": "Atropine Sulfate Injection",
+  "brand_name": null,
+  "route": "Unknown",
+  "dosage_form": "Injection",
+  "therapeutic_category": "Anesthesia",
+  "suppliers_in_shortage_list": 9,
+  "risk_score": 28,
+  "reasons": [
+   "9 makers listed for this drug (many suppliers)",
+   "Injection dosage form (16% of these listings are discontinuation notices)",
+   "Anesthesia category (4% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since January 2012 (about 15 years)."
+ },
+ {
+  "generic_name": "Bupivacaine Hydrochloride Injection",
+  "brand_name": null,
+  "route": "Unknown",
+  "dosage_form": "Injection",
+  "therapeutic_category": "Anesthesia",
+  "suppliers_in_shortage_list": 9,
+  "risk_score": 28,
+  "reasons": [
+   "9 makers listed for this drug (many suppliers)",
+   "Injection dosage form (16% of these listings are discontinuation notices)",
+   "Anesthesia category (4% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since February 2018 (about 9 years)."
+ },
+ {
+  "generic_name": "Furosemide Injection",
+  "brand_name": null,
+  "route": "Unknown",
+  "dosage_form": "Injection",
+  "therapeutic_category": "Cardiovascular",
+  "suppliers_in_shortage_list": 8,
+  "risk_score": 28,
+  "reasons": [
+   "8 makers listed for this drug",
+   "Injection dosage form (16% of these listings are discontinuation notices)",
+   "Cardiovascular category (51% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since April 2020 (about 7 years)."
+ },
+ {
+  "generic_name": "Furosemide Oral Solution",
+  "brand_name": "FUROSEMIDE",
+  "route": "ORAL",
+  "dosage_form": "Oral Solution",
+  "therapeutic_category": "Cardiovascular",
+  "suppliers_in_shortage_list": 1,
+  "risk_score": 25,
+  "reasons": [
+   "1 maker listed for this drug (no other maker on FDA's list)",
+   "Oral Solution dosage form",
+   "Cardiovascular category (51% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since March 2026 (under a year)."
  },
  {
   "generic_name": "Hydroxocobalamin Injection",
@@ -292,7 +307,7 @@ window.RX_DRUGS = [
   "dosage_form": "Injection",
   "therapeutic_category": "Cardiovascular",
   "suppliers_in_shortage_list": 2,
-  "risk_score": 24,
+  "risk_score": 23,
   "reasons": [
    "2 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
@@ -301,94 +316,19 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since October 2023 (about 3 years)."
  },
  {
-  "generic_name": "Furosemide Oral Solution",
-  "brand_name": "FUROSEMIDE",
-  "route": "ORAL",
-  "dosage_form": "Oral Solution",
-  "therapeutic_category": "Cardiovascular",
-  "suppliers_in_shortage_list": 1,
-  "risk_score": 23,
-  "reasons": [
-   "1 maker listed for this drug (no other maker on FDA's list)",
-   "Oral Solution dosage form",
-   "Cardiovascular category (51% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since March 2026 (under a year)."
- },
- {
-  "generic_name": "Sufentanil Citrate Injection",
-  "brand_name": null,
-  "route": "Unknown",
-  "dosage_form": "Injection",
-  "therapeutic_category": "Analgesia/Addiction",
-  "suppliers_in_shortage_list": 2,
-  "risk_score": 23,
-  "reasons": [
-   "2 makers listed for this drug",
-   "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Analgesia/Addiction category (15% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since May 2022 (about 5 years)."
- },
- {
   "generic_name": "Technetium TC-99M Pyrophosphate Kit Injection",
   "brand_name": "KIT FOR THE PREPARATION OF TECHNETIUM TC99M PYROPHOSPHATE",
   "route": "INTRAVENOUS",
   "dosage_form": "Injection",
   "therapeutic_category": "Medical Imaging",
   "suppliers_in_shortage_list": 2,
-  "risk_score": 23,
+  "risk_score": 22,
   "reasons": [
    "2 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
    "Medical Imaging category (81% of these listings are discontinuation notices)"
   ],
   "duration_context": "On FDA's shortage list since December 2023 (about 3 years)."
- },
- {
-  "generic_name": "Morphine Sulfate Injection",
-  "brand_name": null,
-  "route": "Unknown",
-  "dosage_form": "Injection",
-  "therapeutic_category": "Analgesia/Addiction",
-  "suppliers_in_shortage_list": 7,
-  "risk_score": 21,
-  "reasons": [
-   "7 makers listed for this drug",
-   "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Analgesia/Addiction category (15% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since October 2017 (about 9 years)."
- },
- {
-  "generic_name": "Quinapril Hydrochloride Tablet",
-  "brand_name": null,
-  "route": "Unknown",
-  "dosage_form": "Tablet",
-  "therapeutic_category": "Cardiovascular",
-  "suppliers_in_shortage_list": 4,
-  "risk_score": 21,
-  "reasons": [
-   "4 makers listed for this drug",
-   "Tablet dosage form (53% of these listings are discontinuation notices)",
-   "Cardiovascular category (51% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since January 2023 (about 4 years)."
- },
- {
-  "generic_name": "Valproate Sodium Injection",
-  "brand_name": "VALPROATE SODIUM",
-  "route": "INTRAVENOUS",
-  "dosage_form": "Injection",
-  "therapeutic_category": "Neurology",
-  "suppliers_in_shortage_list": 2,
-  "risk_score": 20,
-  "reasons": [
-   "2 makers listed for this drug",
-   "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Neurology category (49% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since December 2020 (about 6 years)."
  },
  {
   "generic_name": "Bacitracin Ophthalmic Ointment",
@@ -406,13 +346,28 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since March 2025 (about 2 years)."
  },
  {
+  "generic_name": "Valproate Sodium Injection",
+  "brand_name": "VALPROATE SODIUM",
+  "route": "INTRAVENOUS",
+  "dosage_form": "Injection",
+  "therapeutic_category": "Neurology",
+  "suppliers_in_shortage_list": 2,
+  "risk_score": 19,
+  "reasons": [
+   "2 makers listed for this drug",
+   "Injection dosage form (16% of these listings are discontinuation notices)",
+   "Neurology category (49% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since December 2020 (about 6 years)."
+ },
+ {
   "generic_name": "Bupivacaine Hydrochloride, Epinephrine Bitartrate Injection",
   "brand_name": "MARCAINE WITH EPINEPHRINE",
   "route": "EPIDURAL",
   "dosage_form": "Injection",
   "therapeutic_category": "Analgesia/Addiction",
   "suppliers_in_shortage_list": 2,
-  "risk_score": 16,
+  "risk_score": 17,
   "reasons": [
    "2 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
@@ -427,7 +382,7 @@ window.RX_DRUGS = [
   "dosage_form": "Injection",
   "therapeutic_category": "Analgesia/Addiction",
   "suppliers_in_shortage_list": 2,
-  "risk_score": 16,
+  "risk_score": 14,
   "reasons": [
    "2 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
@@ -442,7 +397,7 @@ window.RX_DRUGS = [
   "dosage_form": "Injection",
   "therapeutic_category": "Analgesia/Addiction",
   "suppliers_in_shortage_list": 2,
-  "risk_score": 16,
+  "risk_score": 14,
   "reasons": [
    "2 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
@@ -451,13 +406,28 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since November 2023 (about 3 years)."
  },
  {
+  "generic_name": "Quinapril Hydrochloride Tablet",
+  "brand_name": null,
+  "route": "Unknown",
+  "dosage_form": "Tablet",
+  "therapeutic_category": "Cardiovascular",
+  "suppliers_in_shortage_list": 4,
+  "risk_score": 14,
+  "reasons": [
+   "4 makers listed for this drug",
+   "Tablet dosage form (53% of these listings are discontinuation notices)",
+   "Cardiovascular category (51% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since January 2023 (about 4 years)."
+ },
+ {
   "generic_name": "Streptozocin Powder, For Solution",
   "brand_name": null,
   "route": "Unknown",
   "dosage_form": "Powder, For Solution",
   "therapeutic_category": "Oncology",
   "suppliers_in_shortage_list": 2,
-  "risk_score": 13,
+  "risk_score": 14,
   "reasons": [
    "2 makers listed for this drug",
    "Powder, For Solution dosage form",
@@ -466,13 +436,28 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since July 2022 (about 4 years)."
  },
  {
+  "generic_name": "Amphetamine Aspartate Monohydrate, Amphetamine Sulfate, Dextroamphetamine Saccharate, Dextroamphetamine Sulfate Tablet",
+  "brand_name": null,
+  "route": "Unknown",
+  "dosage_form": "Tablet",
+  "therapeutic_category": "Psychiatry",
+  "suppliers_in_shortage_list": 12,
+  "risk_score": 13,
+  "reasons": [
+   "12 makers listed for this drug (many suppliers)",
+   "Tablet dosage form (53% of these listings are discontinuation notices)",
+   "Psychiatry category (2% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since October 2022 (about 4 years)."
+ },
+ {
   "generic_name": "Clindamycin Phosphate Injection",
   "brand_name": "CLEOCIN PHOSPHATE",
   "route": "INTRAMUSCULAR",
   "dosage_form": "Injection",
   "therapeutic_category": "Anti-Infective",
   "suppliers_in_shortage_list": 6,
-  "risk_score": 11,
+  "risk_score": 13,
   "reasons": [
    "6 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
@@ -481,13 +466,58 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since March 2023 (about 4 years)."
  },
  {
+  "generic_name": "Liraglutide Injection",
+  "brand_name": "LIRAGLUTIDE",
+  "route": "SUBCUTANEOUS",
+  "dosage_form": "Injection",
+  "therapeutic_category": "Endocrinology/Metabolism",
+  "suppliers_in_shortage_list": 5,
+  "risk_score": 12,
+  "reasons": [
+   "5 makers listed for this drug",
+   "Injection dosage form (16% of these listings are discontinuation notices)",
+   "Endocrinology/Metabolism category (16% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since July 2023 (about 3 years)."
+ },
+ {
+  "generic_name": "Desmopressin Acetate Spray",
+  "brand_name": null,
+  "route": "Unknown",
+  "dosage_form": "Spray",
+  "therapeutic_category": "Hematology",
+  "suppliers_in_shortage_list": 2,
+  "risk_score": 10,
+  "reasons": [
+   "2 makers listed for this drug",
+   "Spray dosage form",
+   "Hematology category (74% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since March 2021 (about 6 years)."
+ },
+ {
+  "generic_name": "Morphine Sulfate Injection",
+  "brand_name": null,
+  "route": "Unknown",
+  "dosage_form": "Injection",
+  "therapeutic_category": "Analgesia/Addiction",
+  "suppliers_in_shortage_list": 7,
+  "risk_score": 10,
+  "reasons": [
+   "7 makers listed for this drug",
+   "Injection dosage form (16% of these listings are discontinuation notices)",
+   "Analgesia/Addiction category (15% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since October 2017 (about 9 years)."
+ },
+ {
   "generic_name": "Cromolyn Sodium Concentrate",
   "brand_name": null,
   "route": "Unknown",
   "dosage_form": "Concentrate",
   "therapeutic_category": "Pulmonary/Allergy",
   "suppliers_in_shortage_list": 5,
-  "risk_score": 11,
+  "risk_score": 9,
   "reasons": [
    "5 makers listed for this drug",
    "Concentrate dosage form",
@@ -502,7 +532,7 @@ window.RX_DRUGS = [
   "dosage_form": "Injection",
   "therapeutic_category": "Dermatology",
   "suppliers_in_shortage_list": 5,
-  "risk_score": 11,
+  "risk_score": 9,
   "reasons": [
    "5 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
@@ -517,13 +547,28 @@ window.RX_DRUGS = [
   "dosage_form": "Injection",
   "therapeutic_category": "Rheumatology",
   "suppliers_in_shortage_list": 5,
-  "risk_score": 11,
+  "risk_score": 9,
   "reasons": [
    "5 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Rheumatology category (22% of these listings are discontinuation notices)"
+   "Rheumatology category (31% of these listings are discontinuation notices)"
   ],
   "duration_context": "On FDA's shortage list since December 2021 (about 5 years)."
+ },
+ {
+  "generic_name": "Metronidazole Injection",
+  "brand_name": "METRONIDAZOLE",
+  "route": "INTRAVENOUS",
+  "dosage_form": "Injection",
+  "therapeutic_category": "Anti-Infective",
+  "suppliers_in_shortage_list": 4,
+  "risk_score": 9,
+  "reasons": [
+   "4 makers listed for this drug",
+   "Injection dosage form (16% of these listings are discontinuation notices)",
+   "Anti-Infective category (62% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since January 2022 (about 5 years)."
  },
  {
   "generic_name": "Sterile Water Irrigant",
@@ -532,7 +577,7 @@ window.RX_DRUGS = [
   "dosage_form": "Irrigant",
   "therapeutic_category": "Gastroenterology",
   "suppliers_in_shortage_list": 3,
-  "risk_score": 11,
+  "risk_score": 9,
   "reasons": [
    "3 makers listed for this drug",
    "Irrigant dosage form",
@@ -547,7 +592,7 @@ window.RX_DRUGS = [
   "dosage_form": "Injection",
   "therapeutic_category": "Oncology",
   "suppliers_in_shortage_list": 9,
-  "risk_score": 9,
+  "risk_score": 8,
   "reasons": [
    "9 makers listed for this drug (many suppliers)",
    "Injection dosage form (16% of these listings are discontinuation notices)",
@@ -562,7 +607,7 @@ window.RX_DRUGS = [
   "dosage_form": "Injection",
   "therapeutic_category": "Oncology",
   "suppliers_in_shortage_list": 10,
-  "risk_score": 9,
+  "risk_score": 8,
   "reasons": [
    "10 makers listed for this drug (many suppliers)",
    "Injection dosage form (16% of these listings are discontinuation notices)",
@@ -571,28 +616,13 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since April 2023 (about 4 years)."
  },
  {
-  "generic_name": "Desmopressin Acetate Spray",
-  "brand_name": null,
-  "route": "Unknown",
-  "dosage_form": "Spray",
-  "therapeutic_category": "Hematology",
-  "suppliers_in_shortage_list": 2,
-  "risk_score": 9,
-  "reasons": [
-   "2 makers listed for this drug",
-   "Spray dosage form",
-   "Hematology category (74% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since March 2021 (about 6 years)."
- },
- {
   "generic_name": "Ifosfamide Injection",
   "brand_name": "IFOSFAMIDE",
   "route": "INTRAVENOUS",
   "dosage_form": "Injection",
   "therapeutic_category": "Oncology",
   "suppliers_in_shortage_list": 5,
-  "risk_score": 9,
+  "risk_score": 8,
   "reasons": [
    "5 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
@@ -601,19 +631,19 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since June 2026 (under a year)."
  },
  {
-  "generic_name": "Metronidazole Injection",
-  "brand_name": "METRONIDAZOLE",
-  "route": "INTRAVENOUS",
+  "generic_name": "Methotrexate Sodium Injection",
+  "brand_name": "METHOTREXATE",
+  "route": "INTRAMUSCULAR",
   "dosage_form": "Injection",
-  "therapeutic_category": "Anti-Infective",
-  "suppliers_in_shortage_list": 4,
+  "therapeutic_category": "Oncology",
+  "suppliers_in_shortage_list": 5,
   "risk_score": 8,
   "reasons": [
-   "4 makers listed for this drug",
+   "5 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Anti-Infective category (62% of these listings are discontinuation notices)"
+   "Oncology category (45% of these listings are discontinuation notices)"
   ],
-  "duration_context": "On FDA's shortage list since January 2022 (about 5 years)."
+  "duration_context": "On FDA's shortage list since March 2023 (about 4 years)."
  },
  {
   "generic_name": "Dextroamphetamine Transdermal System",
@@ -631,19 +661,49 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since December 2026 (under a year)."
  },
  {
-  "generic_name": "Methotrexate Sodium Injection",
-  "brand_name": "METHOTREXATE",
-  "route": "INTRAMUSCULAR",
+  "generic_name": "Dextrose Monohydrate 50% Injection",
+  "brand_name": "DEXTROSE",
+  "route": "INTRAVENOUS",
   "dosage_form": "Injection",
-  "therapeutic_category": "Oncology",
+  "therapeutic_category": "Endocrinology/Metabolism",
+  "suppliers_in_shortage_list": 2,
+  "risk_score": 7,
+  "reasons": [
+   "2 makers listed for this drug",
+   "Injection dosage form (16% of these listings are discontinuation notices)",
+   "Endocrinology/Metabolism category (16% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since January 2022 (about 5 years)."
+ },
+ {
+  "generic_name": "Fentanyl Citrate Injection",
+  "brand_name": null,
+  "route": "Unknown",
+  "dosage_form": "Injection",
+  "therapeutic_category": "Analgesia/Addiction",
+  "suppliers_in_shortage_list": 4,
+  "risk_score": 7,
+  "reasons": [
+   "4 makers listed for this drug",
+   "Injection dosage form (16% of these listings are discontinuation notices)",
+   "Analgesia/Addiction category (15% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since January 2012 (about 15 years)."
+ },
+ {
+  "generic_name": "Hydromorphone Hydrochloride Injection",
+  "brand_name": null,
+  "route": "Unknown",
+  "dosage_form": "Injection",
+  "therapeutic_category": "Analgesia/Addiction",
   "suppliers_in_shortage_list": 5,
   "risk_score": 7,
   "reasons": [
    "5 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Oncology category (45% of these listings are discontinuation notices)"
+   "Analgesia/Addiction category (15% of these listings are discontinuation notices)"
   ],
-  "duration_context": "On FDA's shortage list since March 2023 (about 4 years)."
+  "duration_context": "On FDA's shortage list since October 2017 (about 9 years)."
  },
  {
   "generic_name": "Methylphenidate Film, Extended Release",
@@ -661,73 +721,13 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since February 2025 (about 2 years)."
  },
  {
-  "generic_name": "Amphetamine Aspartate Monohydrate, Amphetamine Sulfate, Dextroamphetamine Saccharate, Dextroamphetamine Sulfate Tablet",
-  "brand_name": null,
-  "route": "Unknown",
-  "dosage_form": "Tablet",
-  "therapeutic_category": "Psychiatry",
-  "suppliers_in_shortage_list": 12,
-  "risk_score": 6,
-  "reasons": [
-   "12 makers listed for this drug (many suppliers)",
-   "Tablet dosage form (53% of these listings are discontinuation notices)",
-   "Psychiatry category (2% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since October 2022 (about 4 years)."
- },
- {
-  "generic_name": "Dextrose Monohydrate 50% Injection",
-  "brand_name": "DEXTROSE",
-  "route": "INTRAVENOUS",
-  "dosage_form": "Injection",
-  "therapeutic_category": "Endocrinology/Metabolism",
-  "suppliers_in_shortage_list": 2,
-  "risk_score": 6,
-  "reasons": [
-   "2 makers listed for this drug",
-   "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Endocrinology/Metabolism category (16% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since January 2022 (about 5 years)."
- },
- {
-  "generic_name": "Fentanyl Citrate Injection",
-  "brand_name": null,
-  "route": "Unknown",
-  "dosage_form": "Injection",
-  "therapeutic_category": "Analgesia/Addiction",
-  "suppliers_in_shortage_list": 4,
-  "risk_score": 6,
-  "reasons": [
-   "4 makers listed for this drug",
-   "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Analgesia/Addiction category (15% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since January 2012 (about 15 years)."
- },
- {
-  "generic_name": "Hydromorphone Hydrochloride Injection",
-  "brand_name": null,
-  "route": "Unknown",
-  "dosage_form": "Injection",
-  "therapeutic_category": "Analgesia/Addiction",
-  "suppliers_in_shortage_list": 5,
-  "risk_score": 6,
-  "reasons": [
-   "5 makers listed for this drug",
-   "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Analgesia/Addiction category (15% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since October 2017 (about 9 years)."
- },
- {
   "generic_name": "Methylphenidate Hydrochloride Tablet, Extended Release",
   "brand_name": null,
   "route": "Unknown",
   "dosage_form": "Tablet",
   "therapeutic_category": "Psychiatry",
   "suppliers_in_shortage_list": 6,
-  "risk_score": 6,
+  "risk_score": 7,
   "reasons": [
    "6 makers listed for this drug",
    "Tablet dosage form (53% of these listings are discontinuation notices)",
@@ -742,13 +742,28 @@ window.RX_DRUGS = [
   "dosage_form": "Injection",
   "therapeutic_category": "Anesthesia",
   "suppliers_in_shortage_list": 2,
-  "risk_score": 4,
+  "risk_score": 3,
   "reasons": [
    "2 makers listed for this drug",
    "Injection dosage form (16% of these listings are discontinuation notices)",
    "Anesthesia category (4% of these listings are discontinuation notices)"
   ],
   "duration_context": "On FDA's shortage list since February 2012 (about 15 years)."
+ },
+ {
+  "generic_name": "Remifentanil Hydrochloride Injection",
+  "brand_name": "REMIFENTANIL HYDROCHLORIDE",
+  "route": "INTRAVENOUS",
+  "dosage_form": "Injection",
+  "therapeutic_category": "Analgesia/Addiction",
+  "suppliers_in_shortage_list": 3,
+  "risk_score": 2,
+  "reasons": [
+   "3 makers listed for this drug",
+   "Injection dosage form (16% of these listings are discontinuation notices)",
+   "Analgesia/Addiction category (15% of these listings are discontinuation notices)"
+  ],
+  "duration_context": "On FDA's shortage list since June 2022 (about 5 years)."
  },
  {
   "generic_name": "Amino Acid Injection",
@@ -961,21 +976,6 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since April 2020 (about 7 years)."
  },
  {
-  "generic_name": "Remifentanil Hydrochloride Injection",
-  "brand_name": "REMIFENTANIL HYDROCHLORIDE",
-  "route": "INTRAVENOUS",
-  "dosage_form": "Injection",
-  "therapeutic_category": "Analgesia/Addiction",
-  "suppliers_in_shortage_list": 3,
-  "risk_score": 1,
-  "reasons": [
-   "3 makers listed for this drug",
-   "Injection dosage form (16% of these listings are discontinuation notices)",
-   "Analgesia/Addiction category (15% of these listings are discontinuation notices)"
-  ],
-  "duration_context": "On FDA's shortage list since June 2022 (about 4 years)."
- },
- {
   "generic_name": "Rocuronium Bromide Injection",
   "brand_name": "ROCURONIUM BROMIDE",
   "route": "INTRAVENOUS",
@@ -1051,4 +1051,4 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since November 2021 (about 5 years)."
  }
 ];
-window.RX_DATA_AS_OF = "2026-12-25";
+window.RX_DATA_AS_OF = "2026-12-28";
