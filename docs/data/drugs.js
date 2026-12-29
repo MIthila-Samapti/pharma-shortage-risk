@@ -1051,4 +1051,4 @@ window.RX_DRUGS = [
   "duration_context": "On FDA's shortage list since November 2021 (about 5 years)."
  }
 ];
-window.RX_DATA_AS_OF = "2026-12-28";
+window.RX_DATA_AS_OF = "2026-12-29";
