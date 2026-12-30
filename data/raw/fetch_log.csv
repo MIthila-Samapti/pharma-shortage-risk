@@ -44,3 +44,4 @@ checked_on,records,current,to_be_discontinued,resolved,data_changed,snapshot_fil
 2026-12-27,1608,1112,435,61,no,fda_shortages_2026-12-25.csv,2026-12-25
 2026-12-28,1614,1112,441,61,yes,fda_shortages_2026-12-28.csv,2026-12-28
 2026-12-29,1614,1112,441,61,yes,fda_shortages_2026-12-29.csv,2026-12-29
+2026-12-30,1613,1112,440,61,yes,fda_shortages_2026-12-30.csv,2026-12-29
